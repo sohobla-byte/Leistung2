@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ Strom im Alltag</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#0f0f13;
+  color:white;
+  padding:20px;
+}
+
+h1 { color:#7c6fff; }
+
+.card {
+  background:#1c1c25;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+input {
+  padding:10px;
+  width:100%;
+  margin-top:8px;
+  border-radius:6px;
+  border:none;
+}
+
+button {
+  padding:10px 15px;
+  margin-top:10px;
+  cursor:pointer;
+  border:none;
+  border-radius:6px;
+  background:#7c6fff;
+  color:white;
+}
+
+.result, .solution {
+  display:none;
+  margin-top:10px;
+  padding:10px;
+  border-radius:6px;
+}
+
+.result { background:#2a2a3a; }
+.solution { background:#1f3a2a; }
+
+.ok { color:lightgreen; }
+.no { color:orange; }
+</style>
+</head>
+
+<body>
+
+<h1>⚡ Strom im Alltag</h1>
+
+<div class="card">
+<h2>Aufgabe 1</h2>
+<p>Ein Gerät hat 230 V und 4 A. Berechne die Leistung.</p>
+
+<input type="number" id="a1" placeholder="Antwort in Watt">
+
+<button onclick="check1()">Prüfen</button>
+
+<div id="r1" class="result"></div>
+<div id="s1" class="solution">
+✔ Lösung: P = 230 × 4 = 920 W
+</div>
+</div>
+
+<div class="card" id="quizBox" style="display:none;">
+<h2>Quiz</h2>
+
+<p>Was ist die Einheit der Leistung?</p>
+
+<button onclick="q1(this,0)">Volt</button>
+<button onclick="q1(this,1)">Ampere</button>
+<button onclick="q1(this,2)">Watt</button>
+
+<p id="q1r"></p>
+
+</div>
+
+<button id="nextBtn" onclick="showQuiz()" disabled>Weiter →</button>
+
+<script>
+
+function check1() {
+  const val = parseFloat(document.getElementById("a1").value);
+  const res = document.getElementById("r1");
+  const sol = document.getElementById("s1");
+
+  res.style.display = "block";
+  sol.style.display = "block";
+
+  if (Math.abs(val - 920) < 20) {
+    res.innerHTML = "✓ Richtig!";
+    res.className = "result ok";
+  } else {
+    res.innerHTML = "✗ Nicht ganz richtig.";
+    res.className = "result no";
+  }
+
+  document.getElementById("nextBtn").disabled = false;
+}
+
+function showQuiz() {
+  document.getElementById("quizBox").style.display = "block";
+}
+
+function q1(btn, i) {
+  const res = document.getElementById("q1r");
+
+  if (i === 2) {
+    btn.style.background = "green";
+    res.innerHTML = "✓ Richtig!";
+  } else {
+    btn.style.background = "red";
+    res.innerHTML = "✗ Falsch. Richtige Antwort: Watt";
+  }
+}
+
+</script>
+
+</body>
+</html>
